@@ -1,0 +1,16 @@
+id: ch08-05-fizzbuzz
+title: FizzBuzz
+order: 5
+difficulty: easy
+language: go
+tags: [loops, conditionals, practice]
+hints:
+  - Check divisibility by both 3 and 5 (`i%15 == 0`) before checking `i%3 == 0` or `i%5 == 0`.
+  - Use `strconv.Itoa(i)` to convert regular numbers to strings.
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

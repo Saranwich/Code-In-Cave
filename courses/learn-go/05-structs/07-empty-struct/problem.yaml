@@ -1,0 +1,16 @@
+id: ch05-07-empty-struct
+title: Empty Struct
+order: 7
+difficulty: easy
+language: go
+tags: [structs, empty-struct, maps]
+hints:
+  - Create a set with `seen := make(map[string]struct{})` and insert each key as `seen[item] = struct{}{}`.
+  - Return `len(seen)` from `uniqueCount` and `unsafe.Sizeof(struct{}{})` from `emptyStructSize`.
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

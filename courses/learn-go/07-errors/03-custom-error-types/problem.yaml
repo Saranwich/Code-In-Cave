@@ -1,0 +1,16 @@
+id: ch07-03-custom-error-types
+title: Custom Error Types
+order: 3
+difficulty: medium
+language: go
+tags: [errors, structs, interfaces]
+hints:
+  - 'Implement `func (de divideError) Error() string` returning `fmt.Sprintf("can not divide %v by zero", de.dividend)`.'
+  - "In `divide`, check `if divisor == 0` and return `0, divideError{dividend: dividend}`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

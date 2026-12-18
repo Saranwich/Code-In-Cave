@@ -1,0 +1,16 @@
+id: ch07-05-panic-and-recover
+title: Panic and Recover
+order: 5
+difficulty: medium
+language: go
+tags: [errors, panic, recover]
+hints:
+  - 'Register `defer func() { if r := recover(); r != nil { err = fmt.Errorf("recovered panic: %v", r) } }()` before calling `fn()`.'
+  - "Because `err` is a named return value, assigning to it inside `defer` controls what `safeRun` returns."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

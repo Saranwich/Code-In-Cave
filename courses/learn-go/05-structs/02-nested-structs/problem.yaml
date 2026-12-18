@@ -1,0 +1,16 @@
+id: ch05-02-nested-structs
+title: Nested Structs in Go
+order: 2
+difficulty: easy
+language: go
+tags: [structs, nested-structs]
+hints:
+  - Access nested fields by chaining dots, such as `m.sender.name` and `m.recipient.number`.
+  - Return `false` if either `name` is `""` or either `number` is `0`.
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

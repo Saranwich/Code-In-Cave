@@ -1,0 +1,16 @@
+id: ch05-01-structs-in-go
+title: Structs in Go
+order: 1
+difficulty: beginner
+language: go
+tags: [structs, types, basics]
+hints:
+  - "Add `phoneNumber int` and `message string` inside the `messageToSend` struct block."
+  - "Initialize the struct with named fields: `messageToSend{phoneNumber: phone, message: msg}`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

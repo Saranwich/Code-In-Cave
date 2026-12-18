@@ -1,0 +1,16 @@
+id: ch08-03-while-style-loop
+title: There Is No While Loop
+order: 3
+difficulty: beginner
+language: go
+tags: [loops, for]
+hints:
+  - Start with `count := 0`, `totalCost := 0.0`, and `nextCost := 1.0`.
+  - Loop with `for totalCost+nextCost <= float64(maxCostInPennies)` and update `totalCost`, `nextCost *= costMultiplier`, and `count++`.
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

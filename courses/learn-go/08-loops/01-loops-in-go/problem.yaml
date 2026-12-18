@@ -1,0 +1,16 @@
+id: ch08-01-loops-in-go
+title: Loops in Go
+order: 1
+difficulty: beginner
+language: go
+tags: [loops, for, basics]
+hints:
+  - Loop with `for i := 0; i < numMessages; i++` and accumulate into a `totalCost := 0.0` variable.
+  - Add `1.0 + 0.01*float64(i)` on each iteration.
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

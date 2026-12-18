@@ -1,0 +1,16 @@
+id: ch06-06-empty-interface
+title: The Empty Interface
+order: 6
+difficulty: easy
+language: go
+tags: [interfaces, any, type-switches]
+hints:
+  - Use `switch v := val.(type)` with cases for `int`, `string`, `bool`, and `default`.
+  - Format values using `fmt.Sprintf` with `%d`, `%s`, and `%t`.
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

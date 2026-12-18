@@ -1,0 +1,16 @@
+id: ch05-05-struct-methods
+title: Struct Methods in Go
+order: 5
+difficulty: easy
+language: go
+tags: [structs, methods]
+hints:
+  - "Declare the receiver between `func` and the method name: `func (auth authenticationInfo) getBasicAuth() string`."
+  - 'Concatenate `"Authorization: Basic "` with `auth.username`, `":"`, and `auth.password`.'
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

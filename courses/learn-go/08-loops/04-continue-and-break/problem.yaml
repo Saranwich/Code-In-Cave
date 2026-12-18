@@ -1,0 +1,16 @@
+id: ch08-04-continue-and-break
+title: Continue & Break
+order: 4
+difficulty: easy
+language: go
+tags: [loops, continue, break]
+hints:
+  - Append `2` directly, then use `if n%2 == 0 { continue }` to skip even candidates.
+  - Test odd divisors `d := 3; d*d <= n; d += 2` and `break` immediately if `n%d == 0`.
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

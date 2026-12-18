@@ -1,0 +1,16 @@
+id: ch06-01-interfaces-in-go
+title: Interfaces in Go
+order: 1
+difficulty: easy
+language: go
+tags: [interfaces, polymorphism]
+hints:
+  - Call `text := msg.getMessage()` on the `message` interface parameter.
+  - Return `text` and `len(text) * 3`.
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

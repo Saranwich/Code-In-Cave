@@ -1,0 +1,16 @@
+id: ch06-02-implicit-implementation
+title: Implicit Implementation
+order: 2
+difficulty: easy
+language: go
+tags: [interfaces, methods]
+hints:
+  - Add `func (c contractor) getSalary() int` returning `c.hourlyPay * c.hoursPerYear`.
+  - Add `func (ft fullTime) getSalary() int` returning `ft.salary`.
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

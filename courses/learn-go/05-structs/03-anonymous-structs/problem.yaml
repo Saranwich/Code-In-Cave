@@ -1,0 +1,15 @@
+id: ch05-03-anonymous-structs
+title: Anonymous Structs in Go
+order: 3
+difficulty: easy
+language: go
+tags: [structs, anonymous-structs]
+hints:
+  - "Construct the inline struct literal with `struct { label string; length int }{label: label, length: len(body)}`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

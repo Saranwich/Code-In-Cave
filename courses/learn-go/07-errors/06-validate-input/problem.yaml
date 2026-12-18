@@ -1,0 +1,16 @@
+id: ch07-06-validate-input
+title: User Input Validation
+order: 6
+difficulty: easy
+language: go
+tags: [errors, validation, practice]
+hints:
+  - Check `len(status) == 0` first and return `errors.New("status cannot be empty")`.
+  - Check `len(status) > 140` next and return `errors.New("status exceeds 140 characters")`.
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

@@ -1,0 +1,16 @@
+id: ch06-05-type-switches
+title: Type Switches
+order: 5
+difficulty: medium
+language: go
+tags: [interfaces, type-switches]
+hints:
+  - Start with `switch v := e.(type) {` and add `case email:`, `case sms:`, and `default:`.
+  - Inside each case, `v` already has that concrete type so you can access `v.toAddress` or `v.toPhoneNumber`.
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

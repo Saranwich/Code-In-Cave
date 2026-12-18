@@ -1,0 +1,16 @@
+id: ch07-04-the-errors-package
+title: The Errors Package
+order: 4
+difficulty: easy
+language: go
+tags: [errors, stdlib]
+hints:
+  - Define `var ErrDivideByZero = errors.New("no dividing by 0")`.
+  - In `divide`, return `0, ErrDivideByZero` when `y == 0`, otherwise `x / y, nil`.
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

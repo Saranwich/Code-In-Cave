@@ -1,0 +1,16 @@
+id: ch05-06-memory-layout
+title: Memory Layout
+order: 6
+difficulty: medium
+language: go
+tags: [structs, memory, performance]
+hints:
+  - Place 8-byte fields (`int64`, `float64`) first so they sit at aligned offsets without gaps.
+  - Group 1-byte fields (`int8`, `bool`, `bool`) together at the end to minimize padding.
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

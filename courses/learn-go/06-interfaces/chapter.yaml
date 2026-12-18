@@ -1,0 +1,4 @@
+id: 06-interfaces
+title: Interfaces
+description: Write decoupled, polymorphic Go code with implicit interfaces.
+order: 6

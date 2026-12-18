@@ -1,0 +1,4 @@
+id: 08-loops
+title: Loops
+description: Iterate cleanly using Go's single, versatile for loop construct.
+order: 8

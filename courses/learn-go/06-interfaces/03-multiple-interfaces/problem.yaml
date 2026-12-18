@@ -1,0 +1,16 @@
+id: ch06-03-multiple-interfaces
+title: Multiple Interfaces
+order: 3
+difficulty: easy
+language: go
+tags: [interfaces, composition]
+hints:
+  - Implement `func (e email) cost() int` returning `len(e.body) * 2` if subscribed, else `len(e.body) * 5`.
+  - Implement `func (e email) format() string` returning `fmt.Sprintf("'%s' | Subscribed", e.body)` or `"'%s' | Not Subscribed"`.
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

@@ -1,0 +1,16 @@
+id: ch05-08-send-message
+title: Send Message
+order: 8
+difficulty: easy
+language: go
+tags: [structs, embedding, methods]
+hints:
+  - Embed `Membership` inside `User` so `u.MessageCharLimit` is promoted directly onto `User`.
+  - Allow the message only if `len(msg) <= u.MessageCharLimit` and `len(msg) <= limit`.
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

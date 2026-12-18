@@ -1,0 +1,16 @@
+id: ch05-04-embedded-structs
+title: Embedded Structs
+order: 4
+difficulty: easy
+language: go
+tags: [structs, embedding, composition]
+hints:
+  - List `car` inside `truck` without a field name to embed it.
+  - Once embedded, read promoted fields directly as `t.brand` and `t.model`.
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

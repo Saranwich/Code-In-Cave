@@ -1,0 +1,4 @@
+id: 07-errors
+title: Errors
+description: Handle failures explicitly as values using Go's error interface.
+order: 7

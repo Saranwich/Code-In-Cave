@@ -1,0 +1,4 @@
+id: 05-structs
+title: Structs
+description: Model structured data idiomatically with structs, embedding, and methods.
+order: 5

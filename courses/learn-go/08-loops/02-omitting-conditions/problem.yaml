@@ -1,0 +1,16 @@
+id: ch08-02-omitting-conditions
+title: Omitting Conditions
+order: 2
+difficulty: easy
+language: go
+tags: [loops, for, break]
+hints:
+  - Write `for i := 0; ; i++` and add `100 + i` to `totalCost` each iteration.
+  - Once `totalCost > thresh`, return `i` (or `break` and return the count).
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true
