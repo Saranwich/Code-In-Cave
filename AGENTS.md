@@ -4,14 +4,14 @@ Code in Cave is a local-first, minimalist coding practice & grader workbench (`b
 
 ## Non-Negotiable Course Authoring Rules
 
-Whenever creating, expanding, or revising any track, chapter, or lesson under `courses/`:
+**Trigger:** Whenever the user says they want to learn or practice a topic (e.g., *"อยากเรียน SQL"*, *"อยากเรียน text processing"*, *"I want to learn Rust"*, *"create a CP course"*) OR asks to create, expand, or revise any track, chapter, or lesson under `courses/`:
 
-1. **Activate the `course-authoring` skill** at `.agents/skills/course-authoring/SKILL.md` and follow `COURSE_SPEC.md` before writing any lesson files.
+1. **Activate the `course-authoring` skill** at `.agents/skills/course-authoring/SKILL.md` and follow `COURSE_SPEC.md` + `backend/app/runner/languages.py` before writing any lesson files.
 2. **Never compress or rush a syllabus.** Do NOT merge multiple concepts into a single lesson to save time or reduce file count. Compression creates an *illusion of understanding* and destroys long-term retention.
 3. **Strictly one concept per lesson.** Every lesson teaches and drills **one** atomic idea, mechanic, invariant, or edge case, then builds step-by-step on top of it.
-4. **Align the atomic syllabus first.** Before generating lesson files for a new track or chapter, propose the granular lesson-by-lesson outline (showing the exact single concept each lesson teaches) and confirm pacing with the user (or build one chapter at a time when requested).
+4. **Align the atomic syllabus first.** Before generating any lesson files, propose the granular chapter-by-chapter / lesson-by-lesson outline (showing the exact single concept each lesson teaches, plus the chosen `language` and grader `mode`) and confirm pacing with the user (default: build **one chapter at a time**).
 5. **Keep lesson prose tight and breathable.** Aim for 20–38 lines (~60–110 words before `## Assignment`) in teaching lessons — short paragraphs, 1–2 concise code snippets, zero textbook walls of text.
-6. **Verify every lesson automatically.** Always run `cd backend && uv run pytest tests/test_courses_integrity.py -v` and confirm every starter fails cleanly and every reference solution passes.
+6. **Verify every lesson automatically.** Always run `cd backend && uv run pytest tests/test_courses_integrity.py -v` after each chapter and confirm every starter fails cleanly and every reference solution passes.
 
 ## UI & Engineering Defaults
 

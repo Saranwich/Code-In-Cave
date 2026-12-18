@@ -2,9 +2,10 @@
 name: course-authoring
 description: >-
   Author high-retention, atomic course packs and problem sets for the Code in Cave platform
-  (both programming language tracks and Competitive Programming / Algorithms tracks).
-  Use whenever the user asks to create, expand, split, or redesign any track, chapter,
-  or lesson under `courses/`.
+  (programming languages, Competitive Programming / Algorithms, SQL, CLI / Text Processing,
+  and System Design primitives). Use whenever the user says they want to learn or practice a
+  topic (e.g. "อยากเรียน SQL", "อยากเรียน text processing", "I want to learn Rust") OR asks
+  to create, expand, split, or redesign any track, chapter, or lesson under `courses/`.
 ---
 
 # Code in Cave Course Authoring Guide (Retention-First & Atomic)
@@ -37,7 +38,7 @@ Follow these rules strictly:
 
 ## 2. Track Archetype A: Language & Systems Tracks (`mode: test`)
 
-Examples: Go, Rust, Python, TypeScript, SQL.
+Examples: Go, Rust, Python, TypeScript, System Design Primitives, Data Structures from Scratch.
 
 ### `lesson.md` Budget & Layout
 - **Length:** 20–38 lines total (~60–110 words before `## Assignment`).
@@ -94,7 +95,26 @@ Every CP topic chapter MUST progress gradually so the learner internalizes the *
 
 ---
 
-## 4. Explicit Anti-Patterns (Never Do These)
+## 4. Track Archetype C: SQL, CLI & Text Processing (`mode: custom`)
+
+Examples: SQL (`language: sql`), Linux CLI & Text Processing (`language: shell`), Regex, Git, DevOps drills.
+
+Always check `backend/app/runner/languages.py` for exact supported language IDs (`sql` -> `solution.sql`, `shell` -> `script.sh`).
+
+### SQL Tracks (`language: sql`, `mode: custom`)
+- Use local `sqlite3` against a fresh ephemeral database per run (never mutate shared state).
+- Attach `schema.sql` (containing `CREATE TABLE` + sample `INSERT` rows) as a `readonly: true` tab in `problem.yaml` so the learner can always inspect tables and data while writing `solution.sql`.
+- Grade by running `schema.sql` then `solution.sql` (e.g., `sqlite3 -header -column` or CSV/pipe mode) and diffing against `expected.txt` (via `diff -u`) so failures show exact expected vs. actual rows.
+- Keep `lesson.md` tight (20–38 lines), teaching one SQL clause, join pattern, window frame, or pitfall (`NULL` semantics, `WHERE` vs `HAVING`, `LEFT JOIN` filter placement) per lesson.
+
+### CLI & Text Processing Tracks (`language: shell`, `mode: custom` or `io`)
+- Attach realistic sample input files (e.g., `data.txt`, `access.log`, `users.csv`) as `readonly: true` tabs so the learner can inspect exact formatting.
+- **macOS / BSD Compatibility:** The local machine runs macOS (BSD userland). Every reference solution and grader command MUST use POSIX/BSD-compatible flags (e.g., avoid GNU-only `grep -P`, `sed -i` without `''`, or GNU-only `awk`/`sort` extensions).
+- Grade by executing `bash script.sh` inside the temp workspace and comparing `stdout` (or generated file output) with `diff -u expected.txt -`.
+
+---
+
+## 5. Explicit Anti-Patterns (Never Do These)
 
 - **Never** cram 2+ unrelated topics into one lesson.
 - **Never** skip foundational "simple" drills assuming the learner can jump straight to medium/hard synthesis problems.
@@ -105,7 +125,7 @@ Every CP topic chapter MUST progress gradually so the learner internalizes the *
 
 ---
 
-## 5. Mandatory Verification Before Finishing
+## 6. Mandatory Verification Before Finishing
 
 After authoring or editing any lessons:
 
