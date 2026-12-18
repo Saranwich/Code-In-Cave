@@ -1,13 +1,13 @@
 ---
 name: course-authoring
 description: >-
-  Author high-retention, atomic course packs and problem sets for the Forge platform
+  Author high-retention, atomic course packs and problem sets for the Code in Cave platform
   (both programming language tracks and Competitive Programming / Algorithms tracks).
   Use whenever the user asks to create, expand, split, or redesign any track, chapter,
   or lesson under `courses/`.
 ---
 
-# Forge Course Authoring Guide (Retention-First & Atomic)
+# Code in Cave Course Authoring Guide (Retention-First & Atomic)
 
 This skill defines how to design and write courses in `courses/` so the learner builds **durable mental models and muscle memory**, not a superficial illusion of understanding.
 

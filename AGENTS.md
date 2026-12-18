@@ -1,6 +1,6 @@
-# Forge Workspace Instructions (`AGENTS.md`)
+# Code in Cave Workspace Instructions (`AGENTS.md`)
 
-Forge is a local-first, minimalist coding practice & grader workbench (`backend/` FastAPI + `frontend/` React/Monaco + `courses/` file-based course packs).
+Code in Cave is a local-first, minimalist coding practice & grader workbench (`backend/` FastAPI + `frontend/` React/Monaco + `courses/` file-based course packs).
 
 ## Non-Negotiable Course Authoring Rules
 
