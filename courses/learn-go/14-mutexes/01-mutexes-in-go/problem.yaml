@@ -1,0 +1,17 @@
+id: ch14-01-mutexes-in-go
+title: Mutexes in Go
+order: 1
+difficulty: medium
+language: go
+tags: [concurrency, mutex, sync]
+hints:
+  - "Call `c.mu.Lock()` before reading or writing `c.counts` and `c.mu.Unlock()` immediately after."
+  - "In `val`, copy `c.counts[key]` into a local variable before unlocking and returning it."
+grader:
+  mode: test
+  flags: ["-race"]
+  timeout_sec: 20
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

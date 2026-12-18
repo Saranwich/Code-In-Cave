@@ -1,0 +1,16 @@
+id: ch13-05-range-over-channel
+title: Range Over Channels
+order: 5
+difficulty: easy
+language: go
+tags: [concurrency, channels, range]
+hints:
+  - "Make an integer channel `ch := make(chan int)` and start the generator with `go fibonacci(n, ch)`."
+  - "Iterate with `for num := range ch` and append each `num` to a slice until `fibonacci` closes `ch`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

@@ -1,0 +1,16 @@
+id: ch13-01-goroutines
+title: Concurrency & Goroutines
+order: 1
+difficulty: easy
+language: go
+tags: [concurrency, goroutines, channels]
+hints:
+  - "Wrap the call to work() and the channel send inside `go func() { ... }()`."
+  - "Make sure `done <- true` runs after `work()` finishes, not before."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

@@ -1,0 +1,16 @@
+id: ch13-07-select-default
+title: Select Default Case
+order: 7
+difficulty: medium
+language: go
+tags: [concurrency, channels, select]
+hints:
+  - "Add a `default:` branch inside `select` so the function returns immediately when `ch` has no ready value."
+  - "Use `case msg, ok := <-ch:` to handle both ready values and closed channels safely."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

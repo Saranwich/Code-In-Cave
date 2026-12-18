@@ -1,0 +1,16 @@
+id: ch15-01-generics-in-go
+title: Generics in Go
+order: 1
+difficulty: easy
+language: go
+tags: [generics, type-parameters, slices]
+hints:
+  - "Check `if len(s) == 0` first and return `var zero T`."
+  - "Otherwise return `s[len(s)-1]`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

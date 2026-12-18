@@ -1,0 +1,16 @@
+id: ch15-05-generic-structs
+title: Generic Structs
+order: 5
+difficulty: medium
+language: go
+tags: [generics, structs, data-structures]
+hints:
+  - "In `Push`, append `v` to `s.items`."
+  - "In `Pop`, grab `s.items[len(s.items)-1]`, reslice `s.items = s.items[:len(s.items)-1]`, and return `(top, true)`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

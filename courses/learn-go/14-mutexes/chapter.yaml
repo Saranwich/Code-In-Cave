@@ -1,0 +1,4 @@
+id: 14-mutexes
+title: Mutexes
+description: Protect shared state from data races using sync.Mutex and sync.RWMutex.
+order: 14

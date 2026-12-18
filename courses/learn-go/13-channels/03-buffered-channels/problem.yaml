@@ -1,0 +1,16 @@
+id: ch13-03-buffered-channels
+title: Buffered Channels
+order: 3
+difficulty: easy
+language: go
+tags: [concurrency, channels, buffering]
+hints:
+  - "Pass `len(emails)` as the second argument to `make(chan string, len(emails))`."
+  - "Loop through `emails` and send each string directly into the buffered channel before returning it."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

@@ -1,0 +1,16 @@
+id: ch13-06-select
+title: Select
+order: 6
+difficulty: medium
+language: go
+tags: [concurrency, channels, select]
+hints:
+  - "Loop while `chEmails != nil || chSMS != nil` and use `msg, ok := <-ch` inside each `select` case."
+  - "When `!ok`, assign that channel variable to `nil` so `select` stops choosing the closed channel."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

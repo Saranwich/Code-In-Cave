@@ -1,0 +1,16 @@
+id: ch13-04-closing-channels
+title: Closing Channels
+order: 4
+difficulty: easy
+language: go
+tags: [concurrency, channels, close]
+hints:
+  - "Loop forever with `for { ... }` and receive using `num, ok := <-numSentCh`."
+  - "Break out of the loop as soon as `!ok`, otherwise add `num` to your running total."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

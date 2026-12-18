@@ -1,0 +1,4 @@
+id: 16-enums
+title: Enums
+description: Represent fixed sets of typed values idiomatically with custom types and iota.
+order: 16

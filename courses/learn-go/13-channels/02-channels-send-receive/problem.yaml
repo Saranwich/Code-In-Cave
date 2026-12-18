@@ -1,0 +1,16 @@
+id: ch13-02-channels-send-receive
+title: Channels
+order: 2
+difficulty: easy
+language: go
+tags: [concurrency, channels, goroutines]
+hints:
+  - "Create an unbuffered channel with `ch := make(chan string)` and launch a goroutine to loop over `items` and send `transform(item)`."
+  - "In the main goroutine, receive `len(items)` values using `<-ch` and append each to the result slice."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

@@ -1,0 +1,17 @@
+id: ch14-02-defer-unlock
+title: Defer Unlock
+order: 2
+difficulty: medium
+language: go
+tags: [concurrency, mutex, defer]
+hints:
+  - "Place `defer a.mu.Unlock()` on the line immediately after `a.mu.Lock()`."
+  - "Remove the manual `a.mu.Unlock()` at the bottom of `withdraw` so the mutex is only unlocked once."
+grader:
+  mode: test
+  flags: ["-race"]
+  timeout_sec: 20
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

@@ -1,0 +1,4 @@
+id: 13-channels
+title: Channels
+description: Coordinate goroutines cleanly with channels, buffering, closing, and select.
+order: 13

@@ -1,0 +1,16 @@
+id: ch16-03-enum-stringer
+title: Enum Stringer
+order: 3
+difficulty: easy
+language: go
+tags: [enums, stringer, methods]
+hints:
+  - "Use a `switch l` statement with cases for `LevelDebug`, `LevelInfo`, `LevelWarn`, and `LevelError`."
+  - "Add a `default:` case returning `\"UNKNOWN\"` for any unrecognized `LogLevel`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

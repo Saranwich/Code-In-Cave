@@ -1,0 +1,4 @@
+id: 15-generics
+title: Generics
+description: Write reusable, type-safe functions and data structures with type parameters.
+order: 15

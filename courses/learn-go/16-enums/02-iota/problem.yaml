@@ -1,0 +1,16 @@
+id: ch16-02-iota
+title: Iota
+order: 2
+difficulty: easy
+language: go
+tags: [enums, iota, constants]
+hints:
+  - "Assign `LevelDebug LogLevel = iota` on the first constant line and list the remaining constants below it."
+  - "Since `iota` increases from `LevelDebug` (0) to `LevelError` (3), `shouldLog` can compare `msgLevel >= minLevel`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

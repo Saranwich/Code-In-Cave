@@ -1,0 +1,16 @@
+id: ch15-04-interface-type-lists
+title: Interface Type Lists
+order: 4
+difficulty: medium
+language: go
+tags: [generics, type-lists, constraints]
+hints:
+  - "Declare `var total T` so the accumulator matches whatever numeric type `T` is inferred as."
+  - "Loop through `vals` and add each element with `total += v`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

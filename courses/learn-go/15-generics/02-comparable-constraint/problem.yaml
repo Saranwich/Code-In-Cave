@@ -1,0 +1,16 @@
+id: ch15-02-comparable-constraint
+title: Comparable Constraint
+order: 2
+difficulty: easy
+language: go
+tags: [generics, comparable, constraints]
+hints:
+  - "Loop through `items` with `for _, item := range items`."
+  - "Compare `item == target` directly—this compiles because `T` is constrained by `comparable`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

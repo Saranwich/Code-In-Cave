@@ -1,0 +1,16 @@
+id: ch16-01-type-definitions
+title: Type Definitions
+order: 1
+difficulty: easy
+language: go
+tags: [enums, types, constants]
+hints:
+  - "Assign `\"pending\"`, `\"sent\"`, and `\"failed\"` to `StatusPending`, `StatusSent`, and `StatusFailed`."
+  - "In `canRetry`, compare `s == StatusFailed`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

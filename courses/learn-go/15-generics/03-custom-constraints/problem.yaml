@@ -1,0 +1,16 @@
+id: ch15-03-custom-constraints
+title: Custom Constraints
+order: 3
+difficulty: medium
+language: go
+tags: [generics, interfaces, constraints]
+hints:
+  - "Loop through `items` and add `item.Charge()` to a `float64` accumulator."
+  - "Because `T` is constrained by `biller`, Go lets you call `item.Charge()` directly on each element."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

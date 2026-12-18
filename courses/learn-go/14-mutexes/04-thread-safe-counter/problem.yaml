@@ -1,0 +1,17 @@
+id: ch14-04-thread-safe-counter
+title: Safe Event Tracker
+order: 4
+difficulty: medium
+language: go
+tags: [concurrency, rwmutex, defer]
+hints:
+  - "Use `t.mu.Lock()` with `defer t.mu.Unlock()` in `record`, and `t.mu.RLock()` with `defer t.mu.RUnlock()` in `count` and `snapshot`."
+  - "In `snapshot`, allocate a new map and copy every key-value pair while holding `RLock` so callers cannot race with writers."
+grader:
+  mode: test
+  flags: ["-race"]
+  timeout_sec: 20
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

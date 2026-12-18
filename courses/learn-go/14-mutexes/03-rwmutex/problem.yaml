@@ -1,0 +1,17 @@
+id: ch14-03-rwmutex
+title: RW Mutex
+order: 3
+difficulty: medium
+language: go
+tags: [concurrency, rwmutex, sync]
+hints:
+  - "In `set`, acquire an exclusive write lock with `c.mu.Lock()` and `defer c.mu.Unlock()`."
+  - "In `get`, acquire a shared read lock with `c.mu.RLock()` and `defer c.mu.RUnlock()`."
+grader:
+  mode: test
+  flags: ["-race"]
+  timeout_sec: 20
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true
