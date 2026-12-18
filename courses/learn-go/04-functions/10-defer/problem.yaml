@@ -1,0 +1,19 @@
+id: ch04-10-defer
+title: Defer
+order: 10
+difficulty: easy
+language: go
+tags:
+  - functions
+  - defer
+  - cleanup
+hints:
+  - "Schedule `defer log(\"closed\")` right after calling `log(\"opened\")`."
+  - "Because `defer` runs on every return path, you do not need to call `log(\"closed\")` manually in each branch."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

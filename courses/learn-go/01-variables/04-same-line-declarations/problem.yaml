@@ -1,0 +1,19 @@
+id: ch01-04-same-line-declarations
+title: Same Line Declarations
+order: 4
+difficulty: beginner
+language: go
+tags:
+  - variables
+  - short-declaration
+  - basics
+hints:
+  - "Separate variable names with commas on the left and values with commas on the right: `a, b := val1, val2`."
+  - "Make sure the string matches the exact text in the assignment."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

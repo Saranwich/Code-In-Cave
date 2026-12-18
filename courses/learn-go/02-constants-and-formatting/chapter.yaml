@@ -1,0 +1,4 @@
+id: 02-constants-and-formatting
+title: Constants and Formatting
+description: Define immutable constants, format strings with fmt, and work with UTF-8 runes.
+order: 2

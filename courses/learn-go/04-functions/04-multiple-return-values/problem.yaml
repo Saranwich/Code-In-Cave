@@ -1,0 +1,19 @@
+id: ch04-04-multiple-return-values
+title: Multiple Return Values
+order: 4
+difficulty: easy
+language: go
+tags:
+  - functions
+  - return-values
+  - basics
+hints:
+  - "Use `/` for integer division and `%` for the remainder."
+  - "Return both values separated by a comma: `return a / b, a % b`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

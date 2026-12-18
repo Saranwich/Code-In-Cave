@@ -1,0 +1,19 @@
+id: ch04-01-functions
+title: Functions
+order: 1
+difficulty: beginner
+language: go
+tags:
+  - functions
+  - syntax
+  - basics
+hints:
+  - "Join two strings in Go using the `+` operator: `return s1 + s2`."
+  - "Notice each parameter writes its name before its type (`s1 string, s2 string`)."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

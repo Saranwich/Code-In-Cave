@@ -1,0 +1,19 @@
+id: ch04-03-pass-by-value
+title: Passing Variables by Value
+order: 3
+difficulty: easy
+language: go
+tags:
+  - functions
+  - pass-by-value
+  - memory
+hints:
+  - "Change `incrementSends` to return `int` and return `sendsSoFar`."
+  - "Inside `totalSends`, capture the returned value: `sendsSoFar = incrementSends(sendsSoFar, sendsToAdd)`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

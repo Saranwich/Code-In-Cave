@@ -1,0 +1,19 @@
+id: ch03-01-if-else
+title: Conditionals
+order: 1
+difficulty: beginner
+language: go
+tags:
+  - conditionals
+  - if-else
+  - control-flow
+hints:
+  - "Check `msgLen <= 0` first, then `else if msgLen <= maxLen`, then `else`."
+  - "Go omits parentheses around the condition but requires curly braces `{}`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

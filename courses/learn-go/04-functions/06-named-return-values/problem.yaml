@@ -1,0 +1,19 @@
+id: ch04-06-named-return-values
+title: Named Return Values
+order: 6
+difficulty: easy
+language: go
+tags:
+  - functions
+  - named-returns
+  - readability
+hints:
+  - "Assign to `yearsUntilAdult` and `yearsUntilCarRental` using `=` (not `:=`) since they are already declared in the signature."
+  - "Clamp any negative result to `0` before returning."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

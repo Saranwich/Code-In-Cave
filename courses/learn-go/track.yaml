@@ -1,0 +1,5 @@
+id: learn-go
+title: Learn Go
+description: Master Go from variables, structs, and interfaces to packages, concurrency, mutexes, generics, and enums through hands-on coding exercises.
+default_language: go
+tags: [go, backend, systems]

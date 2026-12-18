@@ -1,0 +1,19 @@
+id: ch04-05-ignoring-return-values
+title: Ignoring Return Values
+order: 5
+difficulty: easy
+language: go
+tags:
+  - functions
+  - blank-identifier
+  - return-values
+hints:
+  - "Assign the unwanted second return value to `_`: `firstName, _ := getNames()`."
+  - "Return `firstName` from `getFirstName`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

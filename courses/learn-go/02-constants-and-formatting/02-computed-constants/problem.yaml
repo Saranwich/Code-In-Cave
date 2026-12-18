@@ -1,0 +1,19 @@
+id: ch02-02-computed-constants
+title: Computed Constants
+order: 2
+difficulty: beginner
+language: go
+tags:
+  - constants
+  - compile-time
+  - basics
+hints:
+  - "Write `const secondsInHour = secondsInMinute * minutesInHour`."
+  - "Return `secondsInHour` from `getSecondsInHour`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

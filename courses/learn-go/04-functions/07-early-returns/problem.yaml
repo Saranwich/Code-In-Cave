@@ -1,0 +1,19 @@
+id: ch04-07-early-returns
+title: Early Returns
+order: 7
+difficulty: easy
+language: go
+tags:
+  - functions
+  - guard-clauses
+  - errors
+hints:
+  - "Import `\"errors\"` and check `if divisor == 0` at the very top of `divide`."
+  - "Return `0, errors.New(\"cannot divide by zero\")` early, then return `dividend / divisor, nil` below."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

@@ -1,0 +1,19 @@
+id: ch02-01-constants
+title: Constants
+order: 1
+difficulty: beginner
+language: go
+tags:
+  - constants
+  - strings
+  - basics
+hints:
+  - "Declare constants using `const name = \"value\"` (never `:=`)."
+  - "Combine the two constants with `\" / \"` between them."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

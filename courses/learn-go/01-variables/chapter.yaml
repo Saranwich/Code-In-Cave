@@ -1,0 +1,4 @@
+id: 01-variables
+title: Variables
+description: Declare variables, understand Go's basic types, and convert between them.
+order: 1

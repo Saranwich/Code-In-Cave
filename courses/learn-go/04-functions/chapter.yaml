@@ -1,0 +1,4 @@
+id: 04-functions
+title: Functions
+description: Write idiomatic Go functions with multiple returns, closures, and defer.
+order: 4

@@ -1,0 +1,19 @@
+id: ch01-06-zero-values
+title: Zero Values
+order: 6
+difficulty: beginner
+language: go
+tags:
+  - variables
+  - zero-values
+  - basics
+hints:
+  - "Declare each variable with `var name type` and omit `= value`."
+  - "Go automatically assigns `0` for `int`, `0.0` for `float64`, `false` for `bool`, and `\"\"` for `string`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

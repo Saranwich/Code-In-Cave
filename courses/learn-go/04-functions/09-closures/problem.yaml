@@ -1,0 +1,19 @@
+id: ch04-09-closures
+title: Anonymous Functions & Closures
+order: 9
+difficulty: medium
+language: go
+tags:
+  - functions
+  - closures
+  - anonymous-functions
+hints:
+  - "Declare `sum := 0` inside `adder`, then return `func(x int) int { ... }`."
+  - "Inside the anonymous function, add `x` to `sum` (`sum += x`) and return `sum`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

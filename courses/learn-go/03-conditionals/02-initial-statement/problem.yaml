@@ -1,0 +1,19 @@
+id: ch03-02-initial-statement
+title: Initial Statement of an If Block
+order: 2
+difficulty: easy
+language: go
+tags:
+  - conditionals
+  - scope
+  - if-else
+hints:
+  - "Start with `if length := len(email); length == 0 { ... }`."
+  - "Variables declared in the initial statement stay in scope across the matching `else if` and `else` branches."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

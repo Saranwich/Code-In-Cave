@@ -1,0 +1,19 @@
+id: ch01-01-basic-variables
+title: Basic Variables
+order: 1
+difficulty: beginner
+language: go
+tags:
+  - variables
+  - types
+  - basics
+hints:
+  - "Declare each variable with `var name type = value` (for example, `var smsLimit int = 100`)."
+  - "Return the four variables in the exact order listed in the function signature."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

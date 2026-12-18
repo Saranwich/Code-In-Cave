@@ -1,0 +1,19 @@
+id: ch02-05-format-practice
+title: Format Practice
+order: 5
+difficulty: easy
+language: go
+tags:
+  - formatting
+  - fmt
+  - practice
+hints:
+  - "Use `fmt.Sprintf` with `%s`, `%d`, and `%.2f`, followed by `%%` for a literal percent sign."
+  - "Double-check punctuation: `\"[%s] %d active alerts | uptime: %.2f%%\"`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

@@ -1,0 +1,19 @@
+id: ch04-02-multiple-parameters
+title: Multiple Parameters
+order: 2
+difficulty: beginner
+language: go
+tags:
+  - functions
+  - parameters
+  - basics
+hints:
+  - "All three parameters share the `int` type via the shorthand `(costPerSend, numLastMonth, numThisMonth int)`."
+  - "Return `costPerSend * (numLastMonth + numThisMonth)`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

@@ -1,0 +1,19 @@
+id: ch03-03-switch
+title: Switch
+order: 3
+difficulty: easy
+language: go
+tags:
+  - conditionals
+  - switch
+  - control-flow
+hints:
+  - "Write `switch plan { case \"basic\": return 10 ... default: return 0 }`."
+  - "Go breaks automatically after each matched case, so you do not need `break`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

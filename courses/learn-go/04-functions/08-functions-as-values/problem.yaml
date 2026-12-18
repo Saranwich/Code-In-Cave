@@ -1,0 +1,19 @@
+id: ch04-08-functions-as-values
+title: Functions as Values
+order: 8
+difficulty: medium
+language: go
+tags:
+  - functions
+  - higher-order
+  - callbacks
+hints:
+  - "Call `formatter` three times sequentially: `msg = formatter(msg)` three times (or nested calls)."
+  - "Return `\"TEXTIO: \" + msg` at the end."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true
