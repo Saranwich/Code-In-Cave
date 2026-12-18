@@ -1,0 +1,16 @@
+id: ch11-05-value-vs-pointer-receivers
+title: Value vs Pointer Receivers
+order: 5
+difficulty: easy
+language: go
+tags: [pointers, receivers, methods]
+hints:
+  - "Change the receiver of `increment()` from `(c counter)` to `(c *counter)`."
+  - "Read-only methods like `value()` can keep a value receiver `(c counter)`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

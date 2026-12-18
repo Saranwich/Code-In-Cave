@@ -1,0 +1,16 @@
+id: ch11-02-pass-by-pointer
+title: Pass by Pointer
+order: 2
+difficulty: easy
+language: go
+tags: [pointers, structs, mutation]
+hints:
+  - "Go automatically dereferences struct pointers, so you can write `a.MessagesTotal++` directly."
+  - "Branch on `if m.Success` to increment either `a.MessagesSucceeded` or `a.MessagesFailed`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

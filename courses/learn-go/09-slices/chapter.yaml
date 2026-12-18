@@ -1,0 +1,4 @@
+id: 09-slices
+title: Slices
+description: Master arrays, dynamic slices, append, range, and backing-array semantics.
+order: 9

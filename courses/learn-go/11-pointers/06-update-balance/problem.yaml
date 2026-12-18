@@ -1,0 +1,16 @@
+id: ch11-06-update-balance
+title: Update Balance
+order: 6
+difficulty: easy
+language: go
+tags: [pointers, structs, errors]
+hints:
+  - "Use a `switch t.transactionType` statement with cases for `transactionDeposit` and `transactionWithdrawal`."
+  - "Before subtracting on a withdrawal, check `if c.balance < t.amount` and return an error without modifying `c.balance`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

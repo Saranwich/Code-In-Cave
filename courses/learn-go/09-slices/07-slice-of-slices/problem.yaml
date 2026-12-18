@@ -1,0 +1,16 @@
+id: ch09-07-slice-of-slices
+title: Slice of Slices
+order: 7
+difficulty: easy
+language: go
+tags: [slices, matrix, nested-loops]
+hints:
+  - "Allocate the outer slice with `matrix := make([][]int, rows)`."
+  - "Inside the outer loop, allocate each row with `make([]int, cols)` and fill `row[j] = i * j`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

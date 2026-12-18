@@ -1,0 +1,16 @@
+id: ch09-01-arrays-in-go
+title: Arrays in Go
+order: 1
+difficulty: beginner
+language: go
+tags: [arrays, slices, fundamentals]
+hints:
+  - "Declare a fixed-size array with `var arr [3]string` or a literal `[3]string{first, second, third}`."
+  - "Each cumulative length builds on the previous entry: `lengths[1] = lengths[0] + len(second)`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

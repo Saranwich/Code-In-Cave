@@ -1,0 +1,16 @@
+id: ch11-01-introduction-to-pointers
+title: Introduction to Pointers
+order: 1
+difficulty: easy
+language: go
+tags: [pointers, strings, dereference]
+hints:
+  - "Read the string with `*message` and write the cleaned result back with `*message = ...`."
+  - "Use `strings.ReplaceAll(*message, \"dang\", \"****\")` from the `strings` package."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

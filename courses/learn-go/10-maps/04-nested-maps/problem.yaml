@@ -1,0 +1,16 @@
+id: ch10-04-nested-maps
+title: Nested Maps
+order: 4
+difficulty: medium
+language: go
+tags: [maps, nested-maps, runes]
+hints:
+  - "Convert each non-empty `name` with `runes := []rune(name)` to get its first Unicode character `runes[0]`."
+  - "Before writing `counts[first][name]++`, check `if _, ok := counts[first]; !ok` and initialize `counts[first] = make(map[string]int)`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

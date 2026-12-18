@@ -1,0 +1,16 @@
+id: ch09-04-variadic
+title: Variadic Functions
+order: 4
+difficulty: easy
+language: go
+tags: [slices, variadic, functions]
+hints:
+  - "Inside `sum`, treat `nums` like a regular `[]int` slice."
+  - "Loop through `nums` and accumulate each value into a `total` variable starting at `0`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

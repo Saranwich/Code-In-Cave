@@ -1,0 +1,4 @@
+id: 12-packages-and-modules
+title: Packages and Modules
+description: Organize Go code into modules, subpackages, and clean exported APIs.
+order: 12

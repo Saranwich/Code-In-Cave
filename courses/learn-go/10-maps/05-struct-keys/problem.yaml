@@ -1,0 +1,16 @@
+id: ch10-05-struct-keys
+title: Struct Keys
+order: 5
+difficulty: easy
+language: go
+tags: [maps, structs, keys]
+hints:
+  - "Construct the composite key with `key := pageVisit{path: path, country: country}`."
+  - "Increment directly with `hits[key]++`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

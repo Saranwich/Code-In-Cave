@@ -1,0 +1,16 @@
+id: ch09-09-message-filter
+title: Message Filter
+order: 9
+difficulty: easy
+language: go
+tags: [slices, filtering, range]
+hints:
+  - "Loop over `messages` with `for _, m := range messages` and check `if m.kind == kind`."
+  - "Append matching messages to a new `[]message` slice so the input slice is not mutated."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

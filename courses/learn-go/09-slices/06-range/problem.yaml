@@ -1,0 +1,16 @@
+id: ch09-06-range
+title: Range
+order: 6
+difficulty: beginner
+language: go
+tags: [slices, range, loops]
+hints:
+  - "Use nested `range` loops: `for i, word := range msg` and `for _, bad := range badWords`."
+  - "Return `i` immediately on the first match, and `-1` after the outer loop finishes."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

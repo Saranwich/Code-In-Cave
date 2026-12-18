@@ -1,0 +1,16 @@
+id: ch10-02-mutations
+title: Map Mutations & Comma-Ok
+order: 2
+difficulty: easy
+language: go
+tags: [maps, delete, comma-ok]
+hints:
+  - "Check existence with `u, ok := users[name]`; if `!ok`, return `false, errors.New(\"not found\")`."
+  - "Use `delete(users, name)` only when `u.scheduledForDeletion` is `true`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

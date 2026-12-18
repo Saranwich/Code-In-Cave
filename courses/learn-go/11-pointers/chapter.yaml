@@ -1,0 +1,4 @@
+id: 11-pointers
+title: Pointers
+description: Share memory references, avoid nil dereferences, and write pointer receivers.
+order: 11

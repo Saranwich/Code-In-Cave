@@ -1,0 +1,20 @@
+id: ch12-02-exported-identifiers
+title: Exported vs Unexported
+order: 2
+difficulty: easy
+language: go
+tags: [packages, visibility, encapsulation]
+hints:
+  - "Rename `new` to `New` and `secret` to `Secret` in `vault/vault.go` so `main.go` can call them."
+  - "Keep `internalMask` starting with a lowercase letter so it remains private to package `vault`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: vault/vault.go
+  - path: main.go
+    readonly: true
+  - path: main_test.go
+    readonly: true
+  - path: go.mod
+    readonly: true

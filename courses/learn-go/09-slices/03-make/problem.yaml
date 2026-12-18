@@ -1,0 +1,16 @@
+id: ch09-03-make
+title: Make
+order: 3
+difficulty: easy
+language: go
+tags: [slices, make, memory]
+hints:
+  - "Allocate the slice up front with `costs := make([]float64, len(messages))`."
+  - "Convert the string length to `float64` before multiplying: `float64(len(messages[i])) * 0.01`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

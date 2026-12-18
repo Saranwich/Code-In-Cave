@@ -1,0 +1,16 @@
+id: ch09-02-slices-in-go
+title: Slices in Go
+order: 2
+difficulty: beginner
+language: go
+tags: [slices, arrays, errors]
+hints:
+  - "Use `messages[:]` to slice all elements and `messages[0:2]` for the first two."
+  - "Return `nil, errors.New(\"unsupported plan\")` when `plan` matches neither `planPro` nor `planFree`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

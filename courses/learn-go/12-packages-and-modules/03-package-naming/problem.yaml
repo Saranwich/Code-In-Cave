@@ -1,0 +1,18 @@
+id: ch12-03-package-naming
+title: Clean Package APIs
+order: 3
+difficulty: easy
+language: go
+tags: [packages, naming, design]
+hints:
+  - "Check `if val < min` first, then `if val > max`, and otherwise return `val`."
+  - "Keep the exported function name short (`Clamp`), since callers already qualify it as `mathutil.Clamp`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: mathutil/clamp.go
+  - path: main_test.go
+    readonly: true
+  - path: go.mod
+    readonly: true

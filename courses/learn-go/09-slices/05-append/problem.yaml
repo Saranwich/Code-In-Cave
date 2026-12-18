@@ -1,0 +1,16 @@
+id: ch09-05-append
+title: Append
+order: 5
+difficulty: easy
+language: go
+tags: [slices, append, structs]
+hints:
+  - "Start with `var result []float64` (or `[]float64{}`) and grow it with `result = append(result, c.value)`."
+  - "Only append entries whose `c.day == day`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

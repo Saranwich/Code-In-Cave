@@ -1,0 +1,21 @@
+id: ch12-04-multi-package-app
+title: Custom Packages Together
+order: 4
+difficulty: medium
+language: go
+tags: [packages, modules, architecture]
+hints:
+  - "In `pricing/pricing.go`, clamp `percent <= 0` to return `cents` and `percent >= 100` to return `0`."
+  - "In `main.go`, import both `\"example.com/shop/pricing\"` and `\"example.com/shop/formatter\"` and compose them."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: pricing/pricing.go
+  - path: main.go
+  - path: formatter/formatter.go
+    readonly: true
+  - path: main_test.go
+    readonly: true
+  - path: go.mod
+    readonly: true

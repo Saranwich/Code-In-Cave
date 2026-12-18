@@ -1,0 +1,16 @@
+id: ch11-03-nil-pointers
+title: Nil Pointers
+order: 3
+difficulty: easy
+language: go
+tags: [pointers, nil, safety]
+hints:
+  - "Add `if message == nil { return }` at the top of `removeProfanity`."
+  - "Never dereference `*message` before confirming `message != nil`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

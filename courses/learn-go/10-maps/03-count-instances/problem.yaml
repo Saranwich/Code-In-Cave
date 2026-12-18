@@ -1,0 +1,16 @@
+id: ch10-03-count-instances
+title: Count Instances
+order: 3
+difficulty: easy
+language: go
+tags: [maps, counting, comma-ok]
+hints:
+  - "Check `if _, ok := validUsers[user]; ok` before incrementing `validUsers[user]++`."
+  - "Incrementing without checking `ok` would insert unknown usernames into `validUsers`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: main_test.go
+    readonly: true

@@ -1,0 +1,20 @@
+id: ch12-01-packages-and-imports
+title: Packages and Imports
+order: 1
+difficulty: easy
+language: go
+tags: [packages, modules, imports]
+hints:
+  - "Import the local package using the module path from `go.mod`: `import \"example.com/hellogo/mystrings\"`."
+  - "Call `mystrings.Reverse(s)` inside `reverseGreeting`."
+grader:
+  mode: test
+  timeout_sec: 15
+files:
+  - path: main.go
+  - path: mystrings/mystrings.go
+    readonly: true
+  - path: main_test.go
+    readonly: true
+  - path: go.mod
+    readonly: true
