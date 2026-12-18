@@ -1,4 +1,4 @@
-# Forge — Local-First Coding Practice & Grader Platform
+# Code in Cave — Local-First Coding Practice & Grader Platform
 
 A fast, minimalist split-pane coding practice workbench inspired by Boot.dev and generalized for **any topic** — learning new programming languages, competitive programming / algorithms, or custom CLI/SQL drills.
 

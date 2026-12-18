@@ -57,7 +57,7 @@ export function Navbar({ track, lesson }: NavbarProps) {
           <div className="w-7 h-7 rounded-lg bg-[#8caaee]/15 border border-[#8caaee]/35 flex items-center justify-center text-[#8caaee]">
             <Terminal className="w-4 h-4" />
           </div>
-          <span className="font-semibold tracking-tight text-[15px]">Forge</span>
+          <span className="font-semibold tracking-tight text-[15px]">Code in Cave</span>
         </Link>
 
         <nav className="flex items-center gap-1">
