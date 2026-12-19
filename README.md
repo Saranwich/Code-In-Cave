@@ -29,20 +29,69 @@ Code-In-Cave/
 └── dev.sh                # One-command local dev launcher
 ```
 
-## Quick Start
+## Setup & Installation
 
-Requires Python (`uv`), Node.js (`npm`), and the compiler/runtime for the track you practice (e.g., `go` for Learn Go, `g++`/`python3` for CP).
+### 1. Prerequisites
+
+**Core (required):**
+- `git`
+- Python 3.11+ and [`uv`](https://docs.astral.sh/uv/)
+- Node.js 20+ and `npm`
+
+**Track runtimes (install what you practice):**
+- **Learn Go:** `go` (`1.22+`)
+- **SQL tracks:** `sqlite3` (pre-installed on macOS)
+- **CLI / Text Processing tracks:** `bash` (pre-installed on macOS/Linux)
+- **Competitive Programming / Algorithms:** `g++` (C++20), `python3`, or `go`
+- **Rust tracks:** `rustc` / `cargo`
+
+On macOS with Homebrew:
+
+```bash
+brew install uv node go sqlite
+```
+
+### 2. Clone & Install Dependencies
+
+```bash
+git clone https://github.com/Saranwich/Code-In-Cave.git
+cd Code-In-Cave
+
+# Backend (creates backend/.venv and installs dependencies)
+cd backend && uv sync
+
+# Frontend
+cd ../frontend && npm install
+```
+
+### 3. Run Locally
+
+From the repository root:
 
 ```bash
 ./dev.sh
 ```
 
-- Frontend: `http://localhost:5173`
-- Backend API: `http://127.0.0.1:8000`
+- **Frontend:** `http://localhost:5173`
+- **Backend API:** `http://127.0.0.1:8000`
+
+Or run each service manually in separate terminals:
+
+```bash
+# Terminal 1 — Backend
+cd backend && uv run uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+
+# Terminal 2 — Frontend
+cd frontend && npm run dev
+```
+
+Progress and code drafts are stored locally in `.data/state.db` (ignored by git). Delete `.data/state.db` if you ever want a clean reset.
 
 ## Authoring New Tracks
 
-Add a new folder under `courses/<track-id>/` following [COURSE_SPEC.md](./COURSE_SPEC.md). If using an AI coding agent in this repository, it will automatically follow [AGENTS.md](./AGENTS.md) and `.agents/skills/course-authoring/SKILL.md` to build atomic, step-by-step lessons without compressing concepts.
+Add a new folder under `courses/<track-id>/` following [COURSE_SPEC.md](./COURSE_SPEC.md).
+
+If using an AI coding agent in this repository, simply open a new session and say what you want to learn (e.g., *"I want to learn SQL"* or *"อยากเรียน text processing"*). The agent automatically follows [AGENTS.md](./AGENTS.md) and `.agents/skills/course-authoring/SKILL.md` to propose an atomic syllabus first, then build and verify one chapter at a time.
 
 ## Verification & Tests
 
