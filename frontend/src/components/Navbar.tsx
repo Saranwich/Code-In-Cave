@@ -225,7 +225,7 @@ export function Navbar({ track, lesson }: NavbarProps) {
                 lesson.prev_lesson_id &&
                 navigate(`/tracks/${track.id}/lessons/${lesson.prev_lesson_id}`)
               }
-              title="Previous lesson"
+              title="Previous lesson (⌘,)"
               className="p-1.5 rounded-lg border border-[#343742] bg-[#232428] text-[#d2d6e0] hover:bg-[#343742] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
@@ -237,7 +237,7 @@ export function Navbar({ track, lesson }: NavbarProps) {
                 lesson.next_lesson_id &&
                 navigate(`/tracks/${track.id}/lessons/${lesson.next_lesson_id}`)
               }
-              title="Next lesson"
+              title="Next lesson (⌘.)"
               className="p-1.5 rounded-lg border border-[#343742] bg-[#232428] text-[#d2d6e0] hover:bg-[#343742] disabled:opacity-35 disabled:pointer-events-none transition-colors cursor-pointer"
             >
               <ChevronRight className="w-3.5 h-3.5" />

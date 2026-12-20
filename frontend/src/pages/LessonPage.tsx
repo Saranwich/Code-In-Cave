@@ -98,6 +98,7 @@ export function LessonPage() {
     setGradeResult(null);
     setGradeError(null);
     setRevealedHints(0);
+    setSolutionOpen(false);
     setUseCustomStdin(false);
     setCustomStdin("");
     setSaveState("idle");
@@ -211,17 +212,47 @@ export function LessonPage() {
     [lesson, running, files, trackId, lessonId, language, useCustomStdin, customStdin]
   );
 
-  // Global keyboard shortcuts: Cmd/Ctrl+Enter = Run, Cmd/Ctrl+Shift+Enter = Submit
+  // Global keyboard shortcuts:
+  // Cmd/Ctrl+Enter = Run, Cmd/Ctrl+Shift+Enter = Submit
+  // Cmd/Ctrl+. = Next lesson, Cmd/Ctrl+, = Previous lesson
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+      if (!(e.metaKey || e.ctrlKey) || e.altKey) return;
+
+      if (e.key === "Enter") {
         e.preventDefault();
         void handleRunOrSubmit(e.shiftKey ? "submit" : "run");
+        return;
+      }
+
+      if (e.shiftKey) return;
+
+      if (e.key === "." || e.code === "Period") {
+        e.preventDefault();
+        e.stopPropagation();
+        if (lesson?.next_lesson_id) {
+          navigate(`/tracks/${trackId}/lessons/${lesson.next_lesson_id}`);
+        }
+        return;
+      }
+
+      if (e.key === "," || e.code === "Comma") {
+        e.preventDefault();
+        e.stopPropagation();
+        if (lesson?.prev_lesson_id) {
+          navigate(`/tracks/${trackId}/lessons/${lesson.prev_lesson_id}`);
+        }
       }
     };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [handleRunOrSubmit]);
+    window.addEventListener("keydown", onKeyDown, true);
+    return () => window.removeEventListener("keydown", onKeyDown, true);
+  }, [
+    handleRunOrSubmit,
+    lesson?.next_lesson_id,
+    lesson?.prev_lesson_id,
+    navigate,
+    trackId,
+  ]);
 
   const handleReset = async () => {
     if (!lesson) return;
@@ -561,6 +592,15 @@ export function LessonPage() {
               </div>
 
               <div className="hidden sm:flex items-center gap-3 text-[13px] text-[#808699]">
+                <span className="hidden xl:inline">
+                  <kbd className="px-1.5 py-0.5 rounded bg-[#2e3038] border border-[#343742] text-[#d2d6e0]">
+                    ⌘,
+                  </kbd>{" "}
+                  <kbd className="px-1.5 py-0.5 rounded bg-[#2e3038] border border-[#343742] text-[#d2d6e0]">
+                    ⌘.
+                  </kbd>{" "}
+                  Nav
+                </span>
                 <span>
                   <kbd className="px-1.5 py-0.5 rounded bg-[#2e3038] border border-[#343742] text-[#d2d6e0]">
                     ⌘↵
