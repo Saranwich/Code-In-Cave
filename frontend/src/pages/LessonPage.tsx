@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import Editor from "@monaco-editor/react";
+import Editor, { type Monaco } from "@monaco-editor/react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
@@ -18,6 +18,10 @@ import { api } from "../api";
 import { Navbar } from "../components/Navbar";
 import { OutputConsole } from "../components/OutputConsole";
 import { SolutionModal } from "../components/SolutionModal";
+import {
+  registerIntelliSense,
+  updateIntelliSenseFiles,
+} from "../editor/registerIntelliSense";
 import {
   CATPPUCCIN_MONACO_THEME,
   registerCatppuccinTheme,
@@ -87,6 +91,17 @@ export function LessonPage() {
   const saveTimerRef = useRef<number | null>(null);
 
   const files = useMemo(() => filesByLang[language] ?? [], [filesByLang, language]);
+  const filesRef = useRef<FileSpec[]>(files);
+  useEffect(() => {
+    filesRef.current = files;
+    updateIntelliSenseFiles(() => filesRef.current);
+  }, [files]);
+
+  const handleEditorBeforeMount = useCallback((monaco: Monaco) => {
+    registerCatppuccinTheme(monaco);
+    registerIntelliSense(monaco, () => filesRef.current);
+  }, []);
+
   const currentChapter = track?.chapters.find((c) => c.id === lesson?.chapter_id);
   const currentLessonOrder = currentChapter?.lessons.find((l) => l.id === lesson?.id)?.order;
 
@@ -536,7 +551,7 @@ export function LessonPage() {
               <Editor
                 height="100%"
                 theme={CATPPUCCIN_MONACO_THEME}
-                beforeMount={registerCatppuccinTheme}
+                beforeMount={handleEditorBeforeMount}
                 path={`${trackId}/${lessonId}/${language}/${activeFile?.path ?? ""}`}
                 language={guessMonacoLanguage(activeFile?.path ?? "", language)}
                 value={activeFile?.content ?? ""}
@@ -556,6 +571,22 @@ export function LessonPage() {
                   renderLineHighlight: "line",
                   smoothScrolling: true,
                   cursorBlinking: "smooth",
+                  quickSuggestions: { other: true, comments: false, strings: false },
+                  suggestOnTriggerCharacters: true,
+                  acceptSuggestionOnEnter: "on",
+                  tabCompletion: "on",
+                  snippetSuggestions: "none",
+                  parameterHints: { enabled: true },
+                  suggest: {
+                    showMethods: true,
+                    showFunctions: true,
+                    showFields: true,
+                    showStructs: true,
+                    showInterfaces: true,
+                    showModules: true,
+                    showSnippets: false,
+                    preview: false,
+                  },
                 }}
               />
             </div>

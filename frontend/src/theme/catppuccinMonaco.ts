@@ -52,6 +52,8 @@ export function registerCatppuccinTheme(monaco: Monaco) {
       "editorSuggestWidget.background": "#26282e",
       "editorSuggestWidget.border": "#343742",
       "editorSuggestWidget.selectedBackground": "#343742",
+      "editorSuggestWidget.highlightForeground": "#8caaee",
+      "editorSuggestWidget.focusHighlightForeground": "#8caaee",
       "editorHoverWidget.background": "#26282e",
       "editorHoverWidget.border": "#343742",
       "scrollbarSlider.background": "#6c718238",
