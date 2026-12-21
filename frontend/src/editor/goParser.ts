@@ -393,6 +393,108 @@ export function inferGoVariableTypes(
   return vars;
 }
 
+/**
+ * Extract all variables, parameters, receivers, and constants visible up to the cursor
+ * so autocomplete suggests local & package-level variables with their types.
+ */
+export function extractGoScopeVariables(
+  sourceUpToCursor: string,
+  workspace: ParsedGoWorkspace
+): SymbolEntry[] {
+  const inferred = inferGoVariableTypes(sourceUpToCursor, workspace);
+  const byName = new Map<string, SymbolEntry>();
+
+  const upsert = (name: string, kind: "variable" | "constant", detail: string) => {
+    if (!name || name === "_") return;
+    const existing = byName.get(name);
+    if (!existing || (existing.detail === "var" && detail !== "var")) {
+      byName.set(name, {
+        name,
+        kind,
+        detail,
+        insertText: name,
+      });
+    }
+  };
+
+  // Seed with already-inferred typed variables (receivers, params, struct literals, constructors)
+  for (const [name, typeName] of inferred.entries()) {
+    upsert(name, "variable", typeName);
+  }
+
+  // Package-level & local `const Name ...`
+  const constSingleRegex = /\bconst\s+([A-Za-z_]\w*)(?:\s+([A-Za-z_][\w.*[\]]*))?\s*=/g;
+  let m: RegExpExecArray | null;
+  while ((m = constSingleRegex.exec(sourceUpToCursor)) !== null) {
+    upsert(m[1], "constant", m[2] || "const");
+  }
+
+  // Grouped `const ( ... )` blocks
+  const constBlockRegex = /\bconst\s*\(([\s\S]*?)\)/g;
+  while ((m = constBlockRegex.exec(sourceUpToCursor)) !== null) {
+    for (const rawLine of m[1].split("\n")) {
+      const line = rawLine.replace(/\/\/.*$/, "").trim();
+      const lm = line.match(/^([A-Za-z_]\w*)(?:\s+([A-Za-z_][\w.*[\]]*))?(?:\s*=.*)?$/);
+      if (lm) upsert(lm[1], "constant", lm[2] || "const");
+    }
+  }
+
+  // Package-level & local `var a, b Type` or `var a = ...`
+  const varSingleRegex = /\bvar\s+([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)(?:\s+([^=\n{]+))?/g;
+  while ((m = varSingleRegex.exec(sourceUpToCursor)) !== null) {
+    const names = m[1].split(",").map((s) => s.trim());
+    const typeStr = (m[2] ?? "").trim();
+    for (const name of names) {
+      upsert(name, "variable", typeStr || inferred.get(name) || "var");
+    }
+  }
+
+  // Grouped `var ( ... )` blocks
+  const varBlockRegex = /\bvar\s*\(([\s\S]*?)\)/g;
+  while ((m = varBlockRegex.exec(sourceUpToCursor)) !== null) {
+    for (const rawLine of m[1].split("\n")) {
+      const line = rawLine.replace(/\/\/.*$/, "").trim();
+      const lm = line.match(/^([A-Za-z_]\w*)\s+([^=\n]+)/);
+      if (lm) upsert(lm[1], "variable", lm[2].trim());
+    }
+  }
+
+  // Find the enclosing function body so we only include local `:=` vars from the current function
+  const funcHeaderRegex =
+    /\bfunc\s+(?:\(\s*([A-Za-z_]\w*)\s+(\*?[A-Za-z_]\w*(?:\[[^\]]+\])?)\s*\)\s+)?(?:[A-Za-z_]\w*(?:\[[^\]]+\])?)?\s*\(([^)]*)\)\s*(?:\(([^)]*)\))?/g;
+  let lastFuncMatch: RegExpExecArray | null = null;
+  while ((m = funcHeaderRegex.exec(sourceUpToCursor)) !== null) {
+    lastFuncMatch = m;
+  }
+
+  if (lastFuncMatch) {
+    // Named return values: `func f(...) (total int, err error)`
+    if (lastFuncMatch[4]) {
+      const namedReturns = parseGoParams(lastFuncMatch[4]);
+      for (const r of namedReturns) {
+        if (r.name && r.type) {
+          upsert(r.name, "variable", r.type);
+        }
+      }
+    }
+
+    const bodyStart = lastFuncMatch.index + lastFuncMatch[0].length;
+    const currentFuncBody = sourceUpToCursor.slice(bodyStart);
+
+    // Short variable declarations: `x := ...`, `k, v := range ...`, `a, b := foo()`
+    const shortDeclRegex =
+      /(?:^|[;\n{]|\bfor\s+|\bif\s+|\bswitch\s+)[ \t]*([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*:=/gm;
+    while ((m = shortDeclRegex.exec(currentFuncBody)) !== null) {
+      const names = m[1].split(",").map((s) => s.trim());
+      for (const name of names) {
+        upsert(name, "variable", inferred.get(name) || "var");
+      }
+    }
+  }
+
+  return Array.from(byName.values());
+}
+
 /** Resolve a dotted expression like `u` or `u.Profile` to its member list */
 export function resolveGoDotCompletions(
   chain: string[],

@@ -1,6 +1,7 @@
 import type { Monaco } from "@monaco-editor/react";
 import type { editor, Position } from "monaco-editor";
 import {
+  extractGoScopeVariables,
   inferGoVariableTypes,
   parseGoWorkspace,
   resolveGoDotCompletions,
@@ -73,6 +74,18 @@ function toCompletionItem(
   };
 }
 
+const GO_DOT_CHAIN_BEFORE_WORD =
+  /((?:\(\s*\*+\s*[A-Za-z_]\w*\s*\)|[A-Za-z_]\w*)(?:\.[A-Za-z_]\w*)*)\.\w*$/;
+const GO_DOT_CHAIN_EXACT =
+  /((?:\(\s*\*+\s*[A-Za-z_]\w*\s*\)|[A-Za-z_]\w*)(?:\.[A-Za-z_]\w*)*)\.$/;
+
+function splitGoChain(expr: string): string[] {
+  return expr
+    .split(".")
+    .map((part) => part.replace(/^\(\s*\*+\s*|\s*\)$/g, "").trim())
+    .filter(Boolean);
+}
+
 function registerGoProviders(monaco: Monaco) {
   // 1. Completion Provider
   monaco.languages.registerCompletionItemProvider("go", {
@@ -96,10 +109,10 @@ function registerGoProviders(monaco: Monaco) {
         endColumn: word.endColumn,
       };
 
-      // Check if cursor is right after a dot chain: e.g. `fmt.`, `u.Profile.Na`
-      const dotMatch = linePrefix.match(/([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)\.\w*$/);
+      // Check if cursor is right after a dot chain: e.g. `fmt.`, `(*e).messag`, `u.Profile.Na`
+      const dotMatch = linePrefix.match(GO_DOT_CHAIN_BEFORE_WORD);
       if (dotMatch) {
-        const chain = dotMatch[1].split(".");
+        const chain = splitGoChain(dotMatch[1]);
         const sourceUpToCursor = model.getValueInRange({
           startLineNumber: 1,
           startColumn: 1,
@@ -113,9 +126,18 @@ function registerGoProviders(monaco: Monaco) {
         };
       }
 
-      // Top-level completions: local functions, local types, imported stdlib packages, builtins, snippets
+      // Top-level completions: local variables/constants, local functions, local types, imported stdlib packages, builtins
+      const sourceUpToCursor = model.getValueInRange({
+        startLineNumber: 1,
+        startColumn: 1,
+        endLineNumber: position.lineNumber,
+        endColumn: position.column,
+      });
+      const scopeVars = extractGoScopeVariables(sourceUpToCursor, workspace);
+
       const suggestions = [
-        ...workspace.functions.map((e) => toCompletionItem(monaco, e, range, "0")),
+        ...scopeVars.map((e) => toCompletionItem(monaco, e, range, "0")),
+        ...workspace.functions.map((e) => toCompletionItem(monaco, e, range, "1")),
         ...workspace.types.map((e) => toCompletionItem(monaco, e, range, "1")),
         ...Array.from(workspace.imports.keys()).map((alias) =>
           toCompletionItem(
@@ -168,7 +190,9 @@ function registerGoProviders(monaco: Monaco) {
       if (openIdx === -1) return null;
 
       const beforeParen = linePrefix.slice(0, openIdx).trimEnd();
-      const calleeMatch = beforeParen.match(/([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)$/);
+      const calleeMatch = beforeParen.match(
+        /((?:\(\s*\*+\s*[A-Za-z_]\w*\s*\)|[A-Za-z_]\w*)(?:\.[A-Za-z_]\w*)*)$/
+      );
       if (!calleeMatch) return null;
 
       const callee = calleeMatch[1];
@@ -177,7 +201,7 @@ function registerGoProviders(monaco: Monaco) {
 
       let entry: SymbolEntry | undefined;
       if (callee.includes(".")) {
-        const parts = callee.split(".");
+        const parts = splitGoChain(callee);
         const fnName = parts.pop()!;
         const sourceUpToCursor = model.getValueInRange({
           startLineNumber: 1,
@@ -225,11 +249,11 @@ function registerGoProviders(monaco: Monaco) {
 
       const lineContent = model.getLineContent(position.lineNumber);
       const beforeWord = lineContent.slice(0, word.startColumn - 1);
-      const dotMatch = beforeWord.match(/([A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)\.$/);
+      const dotMatch = beforeWord.match(GO_DOT_CHAIN_EXACT);
 
       let entry: SymbolEntry | undefined;
       if (dotMatch) {
-        const chain = dotMatch[1].split(".");
+        const chain = splitGoChain(dotMatch[1]);
         const sourceUpToCursor = model.getValueInRange({
           startLineNumber: 1,
           startColumn: 1,

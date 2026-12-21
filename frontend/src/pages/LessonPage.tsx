@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import Editor, { type Monaco } from "@monaco-editor/react";
+import Editor, { type Monaco, type OnMount } from "@monaco-editor/react";
+import type { editor as MonacoEditor } from "monaco-editor";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeHighlight from "rehype-highlight";
@@ -89,6 +90,7 @@ export function LessonPage() {
   const [consoleHeight, setConsoleHeight] = useState(230);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const saveTimerRef = useRef<number | null>(null);
+  const editorRef = useRef<MonacoEditor.IStandaloneCodeEditor | null>(null);
 
   const files = useMemo(() => filesByLang[language] ?? [], [filesByLang, language]);
   const filesRef = useRef<FileSpec[]>(files);
@@ -100,6 +102,10 @@ export function LessonPage() {
   const handleEditorBeforeMount = useCallback((monaco: Monaco) => {
     registerCatppuccinTheme(monaco);
     registerIntelliSense(monaco, () => filesRef.current);
+  }, []);
+
+  const handleEditorMount: OnMount = useCallback((editorInstance) => {
+    editorRef.current = editorInstance;
   }, []);
 
   const currentChapter = track?.chapters.find((c) => c.id === lesson?.chapter_id);
@@ -164,17 +170,37 @@ export function LessonPage() {
     setGradeResult(null);
   };
 
-  const handleEditorChange = (value: string | undefined) => {
-    const updated = value ?? "";
-    setFilesByLang((prev) => {
-      const current = prev[language] ?? [];
-      const next = current.map((f) =>
-        f.path === activeFilePath && !f.readonly ? { ...f, content: updated } : f
-      );
-      scheduleAutoSave(next, language);
-      return { ...prev, [language]: next };
-    });
-  };
+  const handleEditorChange = useCallback(
+    (value: string | undefined) => {
+      const updated = value ?? "";
+      // Resolve the target file directly from the active Monaco model URI instead of
+      // relying on the React `activeFilePath` closure. @monaco-editor/react calls
+      // `editor.setValue()` on read-only tab switches without suppressing `onChange`
+      // and before re-binding the `onChange` listener, which would otherwise overwrite
+      // the previously active editable tab with the read-only file's content.
+      const modelUriPath = editorRef.current?.getModel()?.uri.path.replace(/^\/+/, "");
+      const prefix = `${trackId}/${lessonId}/${language}/`;
+      let targetPath = activeFilePath;
+      if (modelUriPath) {
+        if (!modelUriPath.startsWith(prefix)) return;
+        targetPath = modelUriPath.slice(prefix.length);
+      }
+
+      setFilesByLang((prev) => {
+        const current = prev[language] ?? [];
+        const target = current.find((f) => f.path === targetPath);
+        if (!target || target.readonly || target.content === updated) {
+          return prev;
+        }
+        const next = current.map((f) =>
+          f.path === targetPath ? { ...f, content: updated } : f
+        );
+        scheduleAutoSave(next, language);
+        return { ...prev, [language]: next };
+      });
+    },
+    [trackId, lessonId, language, activeFilePath, scheduleAutoSave]
+  );
 
   const handleRunOrSubmit = useCallback(
     async (action: "run" | "submit") => {
@@ -552,6 +578,7 @@ export function LessonPage() {
                 height="100%"
                 theme={CATPPUCCIN_MONACO_THEME}
                 beforeMount={handleEditorBeforeMount}
+                onMount={handleEditorMount}
                 path={`${trackId}/${lessonId}/${language}/${activeFile?.path ?? ""}`}
                 language={guessMonacoLanguage(activeFile?.path ?? "", language)}
                 value={activeFile?.content ?? ""}
@@ -573,11 +600,15 @@ export function LessonPage() {
                   cursorBlinking: "smooth",
                   quickSuggestions: { other: true, comments: false, strings: false },
                   suggestOnTriggerCharacters: true,
+                  wordBasedSuggestions: "currentDocument",
                   acceptSuggestionOnEnter: "on",
                   tabCompletion: "on",
                   snippetSuggestions: "none",
                   parameterHints: { enabled: true },
                   suggest: {
+                    showVariables: true,
+                    showConstants: true,
+                    showWords: true,
                     showMethods: true,
                     showFunctions: true,
                     showFields: true,
